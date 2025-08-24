@@ -1,0 +1,9 @@
+django 
+requests
+janome
+nltk
+sentence-transformers
+torch
+google-genai
+markdown
+dotenv

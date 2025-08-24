@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'list.css' %}">
+    <title>最新の入力結果</title>
+</head>
+<body>
+
+    <header class="logo">DocAi</header>
+
+    <div class="document-generator">
+        <h2>生成された記事</h2>
+        <div class="doc-controls">
+            <a href="{% url 'create' %}" class="generate-button">生成ページに戻る</a>
+            <p>新しいドキュメントを作成します</p>
+        </div>
+    </div>
+
+    <div class="search-container">
+        {% if latest_post %}
+            <div class="search-box">
+                <div class="search-input">検索キーワード：{{ latest_post.input }}</div>
+            </div>
+            <div class="results-info"></div>
+            <div class="results-list">
+                <div class="result-item">
+                    <h3 class="result-title">API 結果</h3>
+                    <p class="result-snippet">{{ latest_post.output|safe }}</p>
+                    <span class="result-url">作成日時: {{ latest_post.created_at }}</span>
+                </div>
+            </div>
+        {% else %}
+            <p style="text-align:center;">まだ入力結果がありません。</p>
+        {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
